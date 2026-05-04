@@ -18,6 +18,11 @@
         nixpkgs.lib.genAttrs systems (system: f system);
     in
     {
+      lib = {
+        mkRocqScope = import ./lib/mk-rocq-scope.nix;
+        mkCommonDevShell = import ./lib/mk-common-dev-shell.nix;
+      };
+
       packages = forAllSystems
         (system:
           let

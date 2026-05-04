@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  python = pkgs.python312;
+  python = pkgs.python313;
 in
 python.pkgs.buildPythonPackage rec {
   pname = "pytanque";

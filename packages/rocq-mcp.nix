@@ -1,6 +1,6 @@
 { pkgs, pytanque }:
 let
-  python = pkgs.python312;
+  python = pkgs.python313;
 in
 python.pkgs.buildPythonApplication rec {
   pname = "rocq-mcp";
