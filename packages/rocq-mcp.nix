@@ -1,8 +1,15 @@
 { pkgs, pytanque }:
 let
   python = pkgs.python313;
+  pythonPkgs = python.pkgs.overrideScope (final: prev: {
+    # fastmcp pulls lupa; with this nixpkgs pin, lupa references luajit_2_0,
+    # which is marked unsupported on aarch64-darwin. Use luajit_2_1 instead.
+    lupa = final.callPackage (pkgs.path + "/pkgs/development/python-modules/lupa/default.nix") {
+      luajit_2_0 = pkgs.luajit_2_1;
+    };
+  });
 in
-python.pkgs.buildPythonApplication rec {
+pythonPkgs.buildPythonApplication rec {
   pname = "rocq-mcp";
   version = "0.2.0";
 
@@ -15,12 +22,12 @@ python.pkgs.buildPythonApplication rec {
 
   pyproject = true;
 
-  build-system = with python.pkgs; [
+  build-system = with pythonPkgs; [
     setuptools
     wheel
   ];
 
-  propagatedBuildInputs = with python.pkgs; [
+  propagatedBuildInputs = with pythonPkgs; [
     fastmcp
     pytanque
   ];
