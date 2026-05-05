@@ -4,12 +4,12 @@ let
 in
 python.pkgs.buildPythonPackage rec {
   pname = "pytanque";
-  version = "0.2.1-dev";
+  version = "0.2.2";
 
   src = pkgs.fetchFromGitHub {
     owner = "LLM4Rocq";
     repo = "pytanque";
-    rev = "060e69f";
+    rev = "4092b12";
     sha256 = "sha256-6VrxjL7vib8NUSzkveaFTGB2k4ysipTJzI6QgFEkKpA=";
   };
 
