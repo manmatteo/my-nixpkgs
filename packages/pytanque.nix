@@ -10,7 +10,7 @@ python.pkgs.buildPythonPackage rec {
     owner = "LLM4Rocq";
     repo = "pytanque";
     rev = "4092b12";
-    sha256 = "sha256-6VrxjL7vib8NUSzkveaFTGB2k4ysipTJzI6QgFEkKpA=";
+    sha256 = "sha256-1Hae21BuMdE6MjRdiBO7fcsuS4HzahOdLLhynAUox3I=";
   };
 
   pyproject = true;
