@@ -22,13 +22,13 @@ let
 in
 pythonPkgs.buildPythonApplication rec {
   pname = "rocq-mcp";
-  version = "0.2.0";
+  version = "0.2.2";
 
   src = pkgs.fetchFromGitHub {
     owner = "LLM4Rocq";
     repo = "rocq-mcp";
-    rev = "b8063888080a6360989efc43397bb112ac900123";
-    sha256 = "sha256-nIbjWrNsZls5JZI6F7Vp1y9CmuIDYqmiHj3oX5TDaIs=";
+    rev = "4d76657d9af0dfc474c7e1eecc8434bf25d22b76";
+    sha256 = "sha256-S+uDDNz2Mefif81JgL0R4bu6E0PmoJ8xVYPREubxvpo=";
   };
 
   pyproject = true;
@@ -40,6 +40,7 @@ pythonPkgs.buildPythonApplication rec {
 
   propagatedBuildInputs = with pythonPkgs; [
     fastmcp
+    psutil
     pytanque
   ];
 }
