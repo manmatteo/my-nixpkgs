@@ -22,7 +22,7 @@ let
 in
 pythonPkgs.buildPythonApplication rec {
   pname = "rocq-mcp";
-  version = "0.2.2";
+  version = "0.3.1";
 
   src = pkgs.fetchFromGitHub {
     owner = "LLM4Rocq";
