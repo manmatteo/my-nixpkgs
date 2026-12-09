@@ -31,10 +31,17 @@
             rocq-mcp = import ./packages/rocq-mcp.nix {
               inherit pkgs pytanque;
             };
+            gapt = import ./packages/gapt.nix { inherit pkgs; };
+            local-llm = import ./packages/local-llm { inherit pkgs; };
           in
           {
-            inherit pytanque rocq-mcp;
+            inherit pytanque rocq-mcp gapt;
+            inherit (local-llm) serve-llm claude-local;
+            local-llm-direnv-lib = local-llm.direnv-lib;
           });
+
+      # home-manager: `programs.local-llm.enable = true;`
+      homeManagerModules.local-llm = ./modules/local-llm.nix;
 
       overlays.default = final: prev:
         let
@@ -43,9 +50,13 @@
             pkgs = prev;
             inherit pytanque;
           };
+          gapt = import ./packages/gapt.nix { pkgs = prev; };
+          local-llm = import ./packages/local-llm { pkgs = prev; };
         in
         {
-          inherit pytanque rocq-mcp;
+          inherit pytanque rocq-mcp gapt;
+          inherit (local-llm) serve-llm claude-local;
+          local-llm-direnv-lib = local-llm.direnv-lib;
         };
     };
 }
